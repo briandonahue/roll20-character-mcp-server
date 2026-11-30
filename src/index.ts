@@ -21,7 +21,6 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { FirebaseRestClient } from "./client.js";
 import { resolveConfig } from "./config.js";
 import {
@@ -205,10 +204,9 @@ const server = new Server(
 );
 
 function toJsonSchema(schema: z.ZodTypeAny): Tool["inputSchema"] {
-  const json = zodToJsonSchema(schema, { target: "openApi3" }) as Record<string, unknown>;
+  const json = z.toJSONSchema(schema, { io: "input" }) as Record<string, unknown>;
   // Strip wrapper noise; MCP expects an object schema.
   delete json.$schema;
-  delete json.definitions;
   if (json.type !== "object") {
     return { type: "object", properties: {} } as Tool["inputSchema"];
   }

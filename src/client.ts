@@ -16,7 +16,6 @@ import {
   decode,
   decodePath,
   decodeDisplayOrder,
-  decodeDisplayOrderGrid,
   type BeaconStore,
   type Hitpoints,
   type SpellSlots,
@@ -193,32 +192,10 @@ export class FirebaseRestClient {
     return blob?.integrants ?? {};
   }
 
-  async getSpellsDisplayOrder(charId: string): Promise<string[][]> {
-    const spells = await this.getStoreSubnode<unknown>(charId, "spells");
-    if (!spells || typeof spells !== "object") return [];
-    const raw = (spells as { displayOrder?: unknown }).displayOrder;
-    return decodeDisplayOrderGrid(raw);
-  }
-
   async getAttacksDisplayOrder(charId: string): Promise<string[]> {
     const attacks = await this.getStoreSubnode<unknown>(charId, "attacks");
     if (!attacks || typeof attacks !== "object") return [];
     return decodeDisplayOrder((attacks as { attackDisplayOrder?: unknown }).attackDisplayOrder);
-  }
-
-  async getFeaturesDisplayOrders(charId: string): Promise<{
-    classFeatures: string[];
-    feats: string[];
-    other: string[];
-    speciesTraits: string[];
-  }> {
-    const f = await this.getStoreSubnode<Record<string, unknown>>(charId, "features");
-    return {
-      classFeatures: decodeDisplayOrder(f?.classFeatureDisplayOrder),
-      feats: decodeDisplayOrder(f?.featsDisplayOrder),
-      other: decodeDisplayOrder(f?.otherDisplayOrder),
-      speciesTraits: decodeDisplayOrder(f?.speciesTraitsDisplayOrder),
-    };
   }
 
   async getInventoryDisplayOrders(charId: string): Promise<{

@@ -120,18 +120,6 @@ export interface BeaconStore {
   [key: string]: unknown;
 }
 
-/** Decode an array-of-stringified-arrays display order into a 2D UID grid. */
-export function decodeDisplayOrderGrid(
-  raw: unknown,
-): string[][] {
-  const arr = decode<unknown[]>(raw);
-  if (!Array.isArray(arr)) return [];
-  return arr.map((row) => {
-    const decoded = decode<unknown>(row);
-    return Array.isArray(decoded) ? (decoded as string[]) : [];
-  });
-}
-
 /** Decode a flat stringified-array display order into a list of UIDs. */
 export function decodeDisplayOrder(raw: unknown): string[] {
   const arr = decode<unknown>(raw);

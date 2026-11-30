@@ -18,7 +18,7 @@ The Beacon engine (used by `dnd2024byroll20`) packs the entire sheet into a sing
 | `roll20_list_spells` | Spellbook entries, with `level` and `preparedOnly` filters. |
 | `roll20_get_spell` | Full description and metadata for one spell. |
 | `roll20_list_attacks` | Weapon and spell attacks with action/attack types. |
-| `roll20_list_features` | Class features, feats, species traits, other features. |
+| `roll20_list_features` | Class, subclass, feat, species, item, custom, and other features. |
 | `roll20_get_inventory` | Equipment + other possessions with quantity, equipped, attuned. |
 | `roll20_get_currencies` | Currency holdings. |
 | `roll20_search_handouts` | Substring search across handout names (and optionally bodies). |
